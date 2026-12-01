@@ -1,61 +1,78 @@
 # Engineering Portfolio
 
-**Software Engineer | Full-stack · Backend · Solution Architecture**
+**Software Engineer | Enterprise GenAI | Customer-Facing Engineering | Agent Workflow Design**
 
-Software Engineer로 서비스의 설계·개발·운영 전 주기를 경험했습니다. 화면·API·데이터·시스템 연계를 하나의 흐름으로 보고, 실제 사용 환경과 업무 규칙을 기준으로 기술 대안을 검토해 설계와 구현에 반영해 왔습니다.
+I build enterprise software by working directly with customers to understand operational constraints, turn business requirements into technical decisions, and deliver applications through implementation, testing, and production support. My experience spans full-stack development, cross-cloud generative AI integrations, offline-first applications, and operational reliability.
 
-GenAI Platform 프로젝트부터는 SA 역할을 병행하며 **기술 검토, 요구사항 조율, Application 구조와 시스템 연동 방식의 설계·검토**까지 역할을 확장했습니다.
+I have worked in Agile delivery environments across education, manufacturing, and aviation. On the LG Chem GenAI platform, I also contributed to application architecture decisions and stakeholder alignment. On the Korean Air program, I defined Kiro-based multi-agent architecture-review execution workflows; this was an **AI-assisted engineering workflow**, not a deployed autonomous AI product.
 
-## Impact at a Glance
-- **8,000명+**: 항공 객실 업무 시스템 서비스 오픈·운영 대상 규모
-- **12초 이상 → 3초 이내**: 특정 조회 API의 데이터 접근 패턴 분석 및 Index 적용을 통한 응답 시간 개선
-- **12개 AI 모델 연동**: 여러 LLM/이미지 생성 모델을 공통 구조에서 사용할 수 있도록 연동
-- **AI 활용 Engineering / Spec-Driven Development**: 요구사항과 설계 기준을 Spec/Context로 구체화해 AI를 설계·구현·검증에 활용. 항공 프로젝트는 **Kiro SA Orchestrator + ChatGPT**, GenAI Platform은 **Cursor + Claude**로 교차 검증·보완
+> **Evidence policy:** These are sanitized case studies of professional work. The [Tech Portfolio](https://github.com/kimjihyeon99/tech-portfolio) contains deeper technical notes and a separate personal agent implementation. Client source code and internal configurations are not published. Numbers describe the explicitly stated scope, not unmeasured business impact.
 
-## Selected Engineering Cases
-| 프로젝트 | 핵심 문제 | 대표 기술 의사결정 / 결과 |
+## Selected Outcomes
+
+| Evidence | Scope and significance | Case study |
 | --- | --- | --- |
-| [항공 객실 업무 통합 시스템](projects/offline-operations-system.md) | 기내 네트워크 제약, 단말 간 데이터 정합성, 조회 성능, 시스템 연계 | Local-first, Bluetooth 증분 동기화·LWW·재전송, Optimistic UI, DB Index 최적화, TMS·ERP 연계 |
-| [Enterprise GenAI Platform](projects/enterprise-genai-platform.md) | Provider별 SDK·응답 차이와 모델 버전 관리 | Provider Service 분리, 공통 DTO·Flux 스트리밍, DB 기반 Provider/Model/Version 관리, **12개 AI 모델 연동** |
-| [AI 디지털교과서(AIDT)](projects/education-data-integration.md) | 교육 서비스 개발과 외부 API 장애 시 데이터 안정성 | 콘텐츠·과제·운영자 기능 개발, Batch 사전 적재, 트랜잭션 기반 교체, 실패 시 기존 데이터 보존 |
+| **8,000+ intended operational users** | Korean Air cabin operations platform launch/operational audience; not a claim about concurrent active usage | [Offline Operations](projects/offline-operations-system.md) |
+| **Over 12 seconds → under 3 seconds** | Specific API response observed during staging validation after SQL/index changes, not a production-wide latency claim | [API performance](projects/offline-operations-system.md#case-study-1-query-performance) |
+| **12 generative AI models** | Integrated text and image-generation models behind provider-specific services and shared application contracts | [GenAI integration](projects/enterprise-genai-platform.md) |
+| **Customer-led process innovation** | Worked with Korean Air stakeholders to turn repetitive manual damage reporting into UI-driven generation of required reports | [Damage reporting](projects/offline-operations-system.md#case-study-2-customer-facing-process-innovation) |
+| **Spec-driven multi-agent review** | Defined Kiro reviewer roles, execution stages, finding aggregation, and review decisions; human-validated results | [Kiro workflow](projects/offline-operations-system.md#ai-assisted-architecture-review-kiro) |
 
-## Engineering Decision Principles
-1. 사용 환경과 업무 규칙을 먼저 확인합니다.
-2. 대안을 비교하고 장애 범위·정합성·성능·운영 복잡도를 기준으로 선택합니다.
-3. 측정 가능한 결과는 수치로 확인하고, 측정하지 않은 효과는 과장하지 않습니다.
-4. 설계의 장점뿐 아니라 Trade-off와 한계도 함께 설명합니다.
+## Engineering Case Studies
+
+### [Korean Air — Offline Cabin Operations](projects/offline-operations-system.md)
+**January–September 2026 · Full-stack software engineering and architecture review**
+
+Co-designed operational workflows with customer stakeholders, including damage reporting; developed React/Spring Boot application features; analyzed offline synchronization trade-offs; participated in integration work across more than ten enterprise systems. Identified startup-risk in bulk local data cleanup and aligned an alternative with the customer. Used Kiro to structure multi-agent architecture reviews.
+
+### [LG Chem — Enterprise GenAI Platform](projects/enterprise-genai-platform.md)
+**July–December 2025 · Full-stack software engineering and application architecture**
+
+Translated customer requirements into approval/provisioning application workflows; designed provider-isolated model routing and normalized streaming contracts; integrated 12 text/image generative AI models; implemented selected usage and access controls. The application operated on AWS and integrated external AI services including GCP Vertex AI and Azure OpenAI. Infrastructure resource creation remained the responsibility of a separate automation layer.
+
+### [MiraeN — AI Digital Textbook](projects/education-data-integration.md)
+**March 2024–June 2025 · Full-stack development and production support**
+
+Implemented student/teacher and administrator features, external data integration, and a prefetching batch strategy to preserve the last successful data during upstream failures. Supported the same service from development through production incident analysis.
+
+## Engineering Principles
+
+1. **Understand the actual workflow:** Verify business rules and operating constraints with the people who use the system.
+2. **State the trade-off:** Compare consistency, reliability, performance, ownership boundaries, and operational cost.
+3. **Separate my contribution:** Distinguish personally implemented code, collaborative decisions, and infrastructure owned by other teams.
+4. **Report measured results accurately:** Label staging measurements, synthetic tests, and unquantified effects.
+5. **Validate AI outputs:** Treat AI-generated reviews or code as inputs for human verification, not authoritative decisions.
 
 ## Technical Skills
-- **Backend:** Java, Spring Boot, Spring Batch, MyBatis, Redis, MySQL, PostgreSQL, REST API
-- **Frontend:** React, TypeScript, TanStack Query, Zustand, MUI
-- **LLM Integration:** Project Reactor / Flux, Vertex AI, Google Gen AI SDK, Anthropic Java SDK, Azure OpenAI SDK, Provider SDK / REST
-- **Integration:** Feign Client, Quartz, RabbitMQ, API Gateway, 이메일 전송 시스템(TMS), ERP 등 시스템 연계
-- **Infra / Operations:** AWS, GCP, Azure, Naver Cloud, Docker, Kubernetes, GitLab CI/CD, EFK(Elasticsearch · Fluent Bit · Kibana)
-- **AI-assisted Engineering:** Spec-Driven Development, Kiro SA Orchestrator, Cursor, ChatGPT·Claude 기반 교차 검증
 
-## Personal Project · Support Triage Agent
+| Area | Technologies and practices |
+| --- | --- |
+| **Backend** | Java, Spring Boot, Spring Batch, MyBatis, REST APIs, MySQL, PostgreSQL, Redis |
+| **Frontend** | React, TypeScript, TanStack Query, Zustand, MUI |
+| **Generative AI integration** | Provider SDKs/REST, Google Gen AI SDK, Anthropic Java SDK, Azure OpenAI SDK, Vertex AI, Reactor Flux streaming, model routing |
+| **Enterprise integration** | Feign Client, Quartz, RabbitMQ, API gateway integrations, ERP, enterprise messaging/TMS |
+| **Cloud and delivery** | AWS, Amazon S3, Amazon CloudFront (application integration), GCP, Azure, Naver Cloud, Docker, Kubernetes, GitLab CI/CD, operational monitoring |
+| **AI-assisted engineering** | Spec-driven development, Kiro SA Orchestrator, Cursor, Claude/ChatGPT-assisted review with human validation |
 
-Python으로 고객 지원 문의의 고정 Workflow와 bounded Agent 실행 흐름을 구현했습니다. Planner가 다음 Tool을 선택하고 실행 결과를 Observation으로 축적하며, 서버가 허용 도구·인자·접근 권한·종료 조건을 검증하도록 책임을 분리했습니다.
+## Personal Project — Support Triage Workflow vs. Agent
 
-- Tool Validator에서 3개 읽기 전용 Tool의 허용 목록, 필수 인자, 타입, 추가 키를 검증
-- Tool Dispatcher에서 요청 주문번호 일치와 주문 접근 권한을 확인한 뒤 서비스 실행
-- 반복 Tool 호출 차단, 최대 실행 단계 제한, 근거 부족·외부 의존성 오류·고위험 환불의 검토 경로 구현
-- Agent 실행 루프가 공통 Dispatcher에 위임하도록 구성
+Separately from customer work, I explored **bounded agent execution and tool-use safety** using a synthetic support-ticket scenario. The project includes a deterministic workflow, a scripted agent planner, tool allowlists, argument and access checks, a tool dispatcher, mock Responses API function-calling loops, and structured output validation.
 
-**검증 범위** — Mock/시뮬레이터 기반 개인 실습입니다. 실제 LLM 호출·고객 API 연동·배포는 후속 구현 범위입니다. 저장소에는 총 54개 테스트의 통과 기록이 있으며, 이 문서 업데이트에서는 테스트를 재실행하지 않았습니다.
-
-구현 소스는 비공개 학습 저장소에서 관리합니다. 공유 시에는 공개 가능한 코드 범위와 접근 권한을 별도로 정리합니다.
+- **Verified CI evidence:** [GitHub Actions run 45133224070](https://github.com/kimjihyeon99/tech-portfolio/actions/runs/45133224070) reported **99 passing tests** for commit `eb9a776`, covering the repository state at that commit.
+- **Explicit limitations:** Tests used mock/synthetic services. Production customer APIs, live-model response quality, and a deployed service are **not** evidenced by that CI run. Subsequent opt-in live-smoke-test files were added without an established full CI result.
+- **Implementation:** [Support Triage Agent in Tech Portfolio](https://github.com/kimjihyeon99/tech-portfolio/tree/main/01-projects/support-triage-agent) — personal learning project, **not professional production experience**.
 
 ## Professional Development
 
-**AWS Training and Certification**
+**AWS Training and Certification — coursework (not AWS certifications)**
 
 - **2026** — Building Advanced Agentic Systems on AWS
 - **2025** — Generative AI Essentials on AWS
 - **2025** — Agentic AI Foundations
 
+## Explore the Evidence
 
-## Project Details
-- [항공 객실 업무 통합 시스템](projects/offline-operations-system.md)
-- [Enterprise GenAI Platform](projects/enterprise-genai-platform.md)
-- [AI 디지털교과서(AIDT)](projects/education-data-integration.md)
+- [Korean Air case study](projects/offline-operations-system.md)
+- [LG Chem GenAI case study](projects/enterprise-genai-platform.md)
+- [MiraeN AIDT case study](projects/education-data-integration.md)
+- [Technical study, implementation, and tests](https://github.com/kimjihyeon99/tech-portfolio)

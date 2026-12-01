@@ -1,76 +1,98 @@
-# 항공 객실 업무 통합 시스템
+# Korean Air — Offline Cabin Operations Platform
 
-**기간:** 2026.01–2026.09  
-**역할:** Software Engineer / Full-stack, 기술 설계 및 검토  
-**주요 기술:** Java, Spring Boot, React, TypeScript, PostgreSQL, Redis, SQLite, Bluetooth
+**Period:** January–September 2026  
+**Role:** Full-stack Software Engineer; application architecture design and review  
+**Stack:** Java, Spring Boot, React, TypeScript, React Native hybrid application, PostgreSQL, Redis, SQLite, Bluetooth; AWS environment with Amazon S3 and Amazon CloudFront integrations
 
-## 프로젝트 개요
-객실 승무원이 비행·승객·기내 서비스 정보를 조회하고 기내 업무를 처리하는 통합 시스템입니다. Mobile/Hybrid App과 운영자용 Admin, 협력사용 Partner 시스템을 함께 구축했습니다.
+## Context
 
-**네트워크가 제한되는 기내에서도 업무가 지속되어야 하기 때문에**, 서버와 Local DB, 단말 간 Bluetooth 동기화를 함께 고려해 설계했습니다.
+The platform supports cabin crew workflows for flight, passenger, and onboard-service information across mobile/hybrid applications, administration tools, and partner interfaces. The service was designed for **more than 8,000 operational users**; that figure is the intended rollout/operational audience, not a concurrent-user benchmark.
 
-서비스 오픈·운영 대상은 **8,000명 이상의 임직원**입니다.
+Because connectivity is limited during flights, application design had to account for local storage, device-to-device Bluetooth synchronization, and delayed server updates.
 
-## 담당 역할
-- Full-stack 개발과 Application 구조·기술 설계 검토
-- 기술 검토 및 요구사항 조율, 시스템 간 연동 방식 설계·조율
-- **Kiro 기반 SA Orchestrator**로 Architecture·Infra·API·DB 관점의 설계 검토를 구조화하고, ChatGPT로 기술 자료와 검토 결과를 교차 검증·보완
-- Native, Backend, Frontend, 연계 담당자와 통합 설계 및 테스트 협업
+## My contribution and customer collaboration
 
-## 대표 사례 1. 특정 조회 API 성능 개선
-기내식 탑재량과 갤리 정보 조회 API에서 **12초 이상의 응답 지연**이 발생했습니다. 구간별 확인 결과 MyBatis SQL 실행이 병목임을 확인했고, 조회 조건과 데이터 접근 패턴을 분석해 Index를 적용했습니다.
+- Worked directly with Korean Air stakeholders on requirements, business-process analysis, interface specifications, and technical alternatives.
+- Developed full-stack application features and participated in design reviews with frontend, backend, native, and integration engineers.
+- Coordinated enterprise interfaces from API specification through integration testing, failure investigation, and stakeholder alignment. The overall platform integrated with **more than ten enterprise systems**; this does not imply personally building all ten integrations.
+- Defined the execution flow of a **Kiro-based multi-agent architecture review** used during engineering work, and independently checked findings against project constraints.
+- Participated in unit/integration testing, production delivery and monitoring, code/design reviews, and issue investigation across customer projects.
 
-화면에서는 Local DB 데이터를 먼저 표시하고 서버 조회·Local DB 갱신을 뒤에서 수행한 뒤 React Query를 갱신하도록 구성했습니다.
+## Case study 1: Query performance
 
-**결과: 특정 조회 API 12초 이상 → 3초 이내**
+**Problem.** A meal inventory / galley information endpoint showed response times exceeding **12 seconds** in the observed test scenario.
 
-## 대표 사례 2. Offline Bluetooth 데이터 정합성
-Master와 Slave 단말에서 같은 업무 데이터를 수정할 수 있어 충돌 기준이 필요했습니다. 기내식 주문은 마지막 변경 상태가 현재 유효한 상태라는 업무 규칙을 확인하고 **UPDATE 시각 기반 LWW**를 선택했습니다.
+**Investigation and action.** Traced the request path to a MyBatis SQL bottleneck, analyzed access conditions, and adjusted the relevant database index/query approach. In the UI, local data could be shown first while remote synchronization and TanStack Query cache refresh proceeded afterward.
 
-- 변경된 레코드만 전송하는 증분 동기화
-- 업무 Key / Unique Key 기반 데이터 식별
-- 복수 DML을 Local DB Transaction으로 처리
-- UPSERT를 통한 중복 수신 대응
-- 재연결 시 마지막 동기화 시각 기준 누락 데이터 재전송
-- 큰 Payload에 선택적 Chunking 적용
-- **Optimistic UI**로 사용자 조작 직후 화면을 먼저 반영하고 후속 동기화 상태와 정합성을 맞추는 구조 적용
+**Observed result.** The specific API response decreased from **over 12 seconds to under 3 seconds during staging verification**. This is not presented as a production-wide percentile improvement.
 
-LWW는 구현과 운영이 단순한 대신 변경 이력 전체를 보존하지 않고 단말 시각에 영향을 받을 수 있다는 Trade-off가 있습니다.
+## Case study 2: Customer-facing process innovation
 
-## 대표 사례 3. Local DB 정리 정책 변경
-Splash 시점에 모든 만료 데이터를 일괄 삭제하는 안은 데이터가 증가할수록 앱 시작 경로에 부하가 집중될 수 있다고 판단했습니다.
+**Existing workflow.** Cabin crew had to prepare numerous damage-related reports manually as part of onboard operations.
 
-대안으로 **각 업무 화면 진입 시 해당 업무의 만료 데이터만 정리**하는 방식을 제안했고, 다른 SA·SE·Native 담당자 및 고객과 검토해 설계에 반영했습니다.
+**Customer collaboration.** Participated directly with Korean Air stakeholders in **process innovation (PI)** to analyze reporting requirements and translate the operational steps into a digital workflow.
 
-## 주요 시스템 연계
-### TMS - 사내 메일 전송 시스템
-요청 성공이 최종 발송 성공을 의미하지 않는 특성을 고려해 **전송 요청과 결과 확인을 분리하고 결과 확인을 비동기로 처리**했습니다.
+**Delivered workflow.** Replaced repetitive manual report preparation with simple UI interactions that **automatically generate multiple required reports**. The damage-reporting process connected to enterprise integration flows, including **EAI and Oracle ERP**.
 
-### ERP - 사내 재무 시스템
-기내식 주문 부족량 정보를 재무 시스템과 연계했습니다. **기존 DB 직접 연계 방식에서 REST API 기반 일배치 방식으로 전환**했습니다.
+**Evidence boundary.** This documents a change in the workflow, not a measured time-saving percentage or reduction in reported errors. UI and integration work were part of a wider delivery effort; individual responsibility should not be inflated to sole ownership of the entire system.
 
-## 기타 구현
-- 대량 **참고 자료(Reference)**와 일반 이미지·문서 다운로드 Queue 분리
-- React Query 기반 Local-first 조회 및 캐시 갱신
-- Master/Slave 재연결·재전송 처리
-- Admin / Partner / Hybrid WebView 개발
+## Case study 3: Offline synchronization and data consistency
 
+**Problem.** Master/slave devices might hold different versions of onboard orders. The business rule was that the **most recent valid change** represents the current meal order.
 
-## Architecture
+**Design approach.**
+- Used timestamp-based **last-write-wins (LWW)** to align conflict handling with the domain rule.
+- Sent only changed records and identified them by business/unique keys.
+- Used local transactions and UPSERT-style handling to tolerate repeated deliveries.
+- Supported resending missing changes after reconnection based on the last synchronization point.
+- Kept native chunking selective for large payloads rather than all traffic.
+- Supported optimistic UI and separated bulk reference downloads from ordinary images/documents to limit interference.
 
-- [Offline / Bluetooth 동기화 구조 (draw.io)](../diagrams/offline-sync-architecture.drawio)
+**Trade-off.** LWW is simple and compatible with the stated domain rule but may discard intermediate edits and depends on clock reliability. Native-level Bluetooth transmission responsibilities were shared with native engineers; this is not a claim of sole ownership of the Bluetooth stack.
 
-## AI 활용 Engineering · Kiro SA Orchestrator
-요구사항과 프로젝트 설계 기준을 Spec으로 구체화하고, Kiro에서 **SA Orchestrator**를 구성해 다각도의 Architecture Review를 수행했습니다.
+## Case study 4: Challenging a proposed local-data lifecycle
 
-- Architecture Reviewer: 구조·설계·SPOF
-- Infra Reviewer: 배포·스케일·장애
-- API Reviewer: 계약·보안·성능
-- DB Reviewer: 스키마·쿼리·트랜잭션
-- Risk Aggregator: Findings 취합·중복 제거·위험 레벨 분류·연관 관계 분석
-- Final SA Opinion: **GO / CONDITIONAL GO / NO-GO**
-- 최종 산출물: Architecture Review Report
+**Original proposal.** Clear all expired local records during the application's splash/startup stage.
 
-ChatGPT는 설계·기술 자료와 Review 결과의 **교차 검증 및 보완**에 활용했습니다. AI 결과는 그대로 적용하지 않고 기존 Architecture와 요구사항을 기준으로 직접 검증·수정했습니다.
+**Risk identified.** As data volumes increase, centralized cleanup can concentrate database work on the critical startup path. This was a **design-stage risk**, not an already measured production regression.
 
-- [Kiro SA Orchestrator (draw.io)](../diagrams/sa-orchestrator.drawio)
+**Alternative adopted.** Proposed cleaning only the relevant expired records upon entering each business screen. Reviewed the trade-off with architects, native/application engineers, and the customer; the alternative was reflected in the design.
+
+**Trade-off.** Less work is concentrated at startup, but unused screens may retain expired data longer, and first-entry cleanup incurs its own cost. No startup-time improvement percentage was measured.
+
+## Enterprise integrations
+
+- **Damage reporting:** Digital workflow interfacing through EAI toward Oracle ERP; included customer-facing process analysis and coordinated implementation.
+- **TMS messaging:** Separated transmission requests from asynchronous delivery-result checks because initial request acceptance was not proof of final delivery.
+- **ERP batch:** Changed meal-survey integration from direct JDBC access to a REST API-based daily batch, with explicit processing and failure considerations.
+- **Mobile/Admin/Partner channels:** Considered distinct security contexts and interface boundaries; developed application components for hybrid/web channels.
+- **AWS:** Application integration experience involving **Amazon S3** and **Amazon CloudFront**. This is not a claim of independently provisioning or operating all CDN/cloud infrastructure.
+
+## AI-assisted architecture review: Kiro
+
+I translated requirements and architecture constraints into structured **spec/context** inputs and **personally defined the execution flow** of a Kiro-based SA Orchestrator for architecture reviews.
+
+| Reviewer / stage | Responsibility |
+| --- | --- |
+| Architecture Reviewer | Structural issues, design trade-offs, single points of failure |
+| Infrastructure Reviewer | Deployment, scaling, resilience |
+| API Reviewer | Contracts, authorization/security, performance |
+| Database Reviewer | Schema, queries, transactions |
+| Risk Aggregator | Consolidation, duplicate removal, severity classification, related risks |
+| Final SA Opinion | Structured **GO / CONDITIONAL GO / NO-GO** recommendation |
+
+The output was an **Architecture Review Report**; I reviewed AI-generated findings against the actual requirements and existing architecture, using ChatGPT as a separate verification aid.
+
+**Scope:** This was **Kiro-assisted architecture-review orchestration**, not a standalone production agent runtime, deployed LLM tool executor, RAG service, or AI evaluation platform.
+
+## Architecture artifacts
+
+- [Offline synchronization architecture](../diagrams/offline-sync-architecture.drawio)
+- [Kiro SA Orchestrator](../diagrams/sa-orchestrator.drawio)
+
+## Source cross-check
+
+- [Detailed Korean Air engineering decisions, trade-offs and implementation notes](https://github.com/kimjihyeon99/tech-portfolio/blob/main/01-projects/korean-air/README.md)
+- [Public case-study index](../README.md)
+
+> Customer architecture and business details have been generalized for a public portfolio. Unmeasured impact is not presented as a measured outcome.

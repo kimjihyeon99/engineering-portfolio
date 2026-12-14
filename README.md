@@ -12,12 +12,15 @@ GenAI Platform 프로젝트부터는 Solution Architecture 역할을 병행하�
 - **12개 AI 모델 연동**: 여러 LLM/이미지 생성 모델을 공통 구조에서 사용할 수 있도록 연동
 - **AI 활용 Engineering / Spec-Driven Development**: 요구사항과 설계 기준을 Spec/Context로 구체화해 AI를 설계·구현·검증에 활용. 항공 프로젝트는 **Kiro SA Orchestrator + ChatGPT**, GenAI Platform은 **Cursor + Claude**로 교차 검증·보완
 
+- **AI Agent & Evaluation (Hackathon)**: 500개 요청 처리, 자체 규칙 기반 평가 500/500 PASS, 샘플 배분 회귀 37/37, 오류 주입 15/15 탐지
+
 ## Selected Engineering Cases
 | 프로젝트 | 핵심 문제 | 대표 기술 의사결정 / 결과 |
 | --- | --- | --- |
 | [항공 객실 업무 통합 시스템](projects/offline-operations-system.md) | 기내 네트워크 제약, 단말 간 데이터 정합성, 조회 성능, 시스템 연계 | Local-first, Bluetooth 증분 동기화·LWW·재전송, Optimistic UI, DB Index 최적화, TMS·ERP 연계 |
 | [Enterprise GenAI Platform](projects/enterprise-genai-platform.md) | Provider별 SDK·응답 차이와 모델 버전 관리 | Provider Service 분리, 공통 DTO·Flux 스트리밍, DB 기반 Provider/Model/Version 관리, **12개 AI 모델 연동** |
 | [AI 디지털교과서(AIDT)](projects/education-data-integration.md) | 교육 서비스 개발과 외부 API 장애 시 데이터 안정성 | 콘텐츠·과제·운영자 기능 개발, Batch 사전 적재, 트랜잭션 기반 교체, 실패 시 기존 데이터 보존 |
+| [Evidence-Based AI Decision Agent](projects/hackerrank-orchestrate-december-2026.md) | 근거 기반 예산 의사결정 및 AI 신뢰성 (해커톤) | 결정론적 Planner와 LLM 서술 분리, 독립 Evaluator, 멀티모달 분석, 비용 최적화 |
 
 ## Engineering Decision Principles
 1. 사용 환경과 업무 규칙을 먼저 확인합니다.
@@ -31,7 +34,16 @@ GenAI Platform 프로젝트부터는 Solution Architecture 역할을 병행하�
 - **LLM Integration:** Project Reactor / Flux, Vertex AI, Google Gen AI SDK, Anthropic Java SDK, Azure OpenAI SDK, Provider SDK / REST
 - **Integration:** Feign Client, Quartz, RabbitMQ, API Gateway, 이메일 전송 시스템(TMS), ERP 등 시스템 연계
 - **Infra / Operations:** AWS, GCP, Azure, Naver Cloud, Docker, Kubernetes, GitLab CI/CD, EFK(Elasticsearch · Fluent Bit · Kibana)
+- **Agent Engineering:** Python, SQLite, OpenAI API, evidence grounding, JSON mode, independent evaluation, fault injection, FFmpeg, token usage analysis
 - **AI-assisted Engineering:** Spec-Driven Development, Kiro SA Orchestrator, Cursor, ChatGPT·Claude 기반 교차 검증
+
+## Hackathon · HackerRank Orchestrate (December 2026)
+
+Submitted an evidence-based AI decision agent for 500 requests across 30 synthetic campaigns. Separated deterministic allocation from LLM-generated explanations and implemented independent evaluation, temporal evidence filtering, multimodal analysis and inference optimization.
+
+**Internal validation:** 500/500 rule-based checks passed; 37/37 reference allocations matched; 15/15 injected failures detected. These are documented internal results, not official competition scores.
+
+[Read the full engineering case study](projects/hackerrank-orchestrate-december-2026.md)
 
 ## Personal Project · Support Triage Agent
 
@@ -59,3 +71,4 @@ Python으로 고객 지원 문의의 고정 Workflow와 bounded Agent 실행 흐
 - [항공 객실 업무 통합 시스템](projects/offline-operations-system.md)
 - [Enterprise GenAI Platform](projects/enterprise-genai-platform.md)
 - [AI 디지털교과서(AIDT)](projects/education-data-integration.md)
+- [Evidence-Based AI Decision Agent — HackerRank Orchestrate](projects/hackerrank-orchestrate-december-2026.md)

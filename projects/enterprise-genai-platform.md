@@ -1,7 +1,8 @@
 # Enterprise GenAI Platform
 
 **기간:** 2025.07–2025.12  
-**역할:** Software Engineer / SA 역할 병행  
+**공식 직책:** Software Engineer  
+**수행 역할:** Full-Stack Engineering & Enterprise Integration; Solution Architecture & Technical Design Reviews  
 **주요 기술:** Java, Spring Boot, React, TypeScript, Project Reactor, Vertex AI, Azure OpenAI
 
 ## 프로젝트 개요
@@ -10,6 +11,7 @@
 각각 분리되어 있던 **과제 신청 → 승인 → 환경 준비 → AI 모델 검증** 과정을 하나의 서비스 흐름으로 연결했습니다.
 
 ## 담당 역할
+- Software Engineer로서 직접 개발을 지속하면서 고객 요구사항 구체화, Solution Design, 기술 대안·Trade-off 평가 및 Technical Design Reviews 수행
 - Application 구조 검토, 기술 대안 제시, 기술 검토 및 요구사항 조율
 - Provider별 Service 분리 구조 제안
 - 공통 요청·응답 DTO와 Reactor Flux 스트리밍 구현
@@ -57,4 +59,4 @@ Google, Anthropic, Meta, OpenAI 계열의 LLM과 이미지 생성 모델을 연�
 ## AI 활용 Engineering · Cursor + Claude
 요구사항과 프로젝트 설계 기준을 Context로 제공해 Cursor를 구현 과정에 활용했습니다. Claude는 관련 기술 자료와 설계·구현 결과를 별도로 검증하고 보완하는 데 사용했습니다.
 
-AI가 제안한 결과를 그대로 적용하지 않고, 프로젝트 요구사항과 기존 시스템 구조에 맞는지 직접 검토한 뒤 실제 개발에 반영했습니다.
+AI가 제안한 결과를 그대로 적용하지 않고, 프로젝트 요구사항과 기존 시스템 구조에 맞는지 직접 검토한 뒤 실제 개발에 반영했습니다. Provider 라우팅·모델 버전 관리·사용량 제한 등 정확한 통제가 필요한 경로는 애플리케이션 로직과 DB 정책으로 구현하고, AI는 설계·구현 보조 및 별도 검토에 선택적으로 활용했습니다.

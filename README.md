@@ -19,6 +19,7 @@ GenAI Platform 프로젝트부터는 Solution Architecture 역할을 병행하�
 | --- | --- | --- |
 | [항공 객실 업무 통합 시스템](projects/offline-operations-system.md) | 기내 네트워크 제약, 단말 간 데이터 정합성, 조회 성능, 시스템 연계 | Local-first, Bluetooth 증분 동기화·LWW·재전송, Optimistic UI, DB Index 최적화, TMS·ERP 연계 |
 | [Enterprise GenAI Platform](projects/enterprise-genai-platform.md) | Provider별 SDK·응답 차이와 모델 버전 관리 | Provider Service 분리, 공통 DTO·Flux 스트리밍, DB 기반 Provider/Model/Version 관리, **12개 AI 모델 연동** |
+| [템플릿 기반 비동기 문서 인식](projects/document-extraction.md) | 문서마다 다른 추출 항목과 처리 시간 | FastAPI · Redis Streams 우선순위 큐 · 별도 워커 · 동적 JSON Schema · Gemini 및 Azure OpenAI |
 | [AI 디지털교과서(AIDT)](projects/education-data-integration.md) | 교육 서비스 개발과 외부 API 장애 시 데이터 안정성 | 콘텐츠·과제·운영자 기능 개발, Batch 사전 적재, 트랜잭션 기반 교체, 실패 시 기존 데이터 보존 |
 | [Evidence-Based AI Decision Agent](projects/hackerrank-orchestrate-december-2026.md) | 근거 기반 예산 의사결정 및 AI 신뢰성 (해커톤) | 결정론적 Planner와 LLM 서술 분리, 독립 Evaluator, 멀티모달 분석, 비용 최적화 |
 

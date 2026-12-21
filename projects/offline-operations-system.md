@@ -1,7 +1,8 @@
 # 항공 객실 업무 통합 시스템
 
 **기간:** 2026.01–2026.09  
-**역할:** Software Engineer / Full-stack, 기술 설계 및 검토  
+**공식 직책:** Software Engineer  
+**수행 역할:** Full-Stack Engineering & Enterprise Integration; Solution Architecture & Technical Design Reviews  
 **주요 기술:** Java, Spring Boot, React, TypeScript, PostgreSQL, Redis, SQLite, Bluetooth
 
 ## 프로젝트 개요
@@ -12,6 +13,8 @@
 서비스 오픈·운영 대상은 **8,000명 이상의 임직원**입니다.
 
 ## 담당 역할
+- Software Engineer로서 Full-stack 개발을 지속하며 Solution Architecture 및 Technical Design Reviews 역할 병행
+- 고객 요구사항을 구체화하고, 데이터 정합성·성능·운영 복잡도 관점에서 기술 대안 및 Trade-off 검토
 - Full-stack 개발과 Application 구조·기술 설계 검토
 - 기술 검토 및 요구사항 조율, 시스템 간 연동 방식 설계·조율
 - **Kiro 기반 SA Orchestrator**로 Architecture·Infra·API·DB 관점의 설계 검토를 구조화하고, ChatGPT로 기술 자료와 검토 결과를 교차 검증·보완
@@ -71,6 +74,6 @@ Splash 시점에 모든 만료 데이터를 일괄 삭제하는 안은 데이터
 - Final SA Opinion: **GO / CONDITIONAL GO / NO-GO**
 - 최종 산출물: Architecture Review Report
 
-ChatGPT는 설계·기술 자료와 Review 결과의 **교차 검증 및 보완**에 활용했습니다. AI 결과는 그대로 적용하지 않고 기존 Architecture와 요구사항을 기준으로 직접 검증·수정했습니다.
+ChatGPT는 설계·기술 자료와 Review 결과의 **교차 검증 및 보완**에 활용했습니다. AI 결과는 그대로 적용하지 않고 기존 Architecture와 요구사항을 기준으로 직접 검증·수정했습니다. 아키텍처 위험 분석을 돕는 도구로 AI를 활용하되, 데이터 정합성·거래 처리 및 실제 기술 선택은 업무 규칙과 테스트 결과에 근거해 사람이 검토했습니다.
 
 - [Kiro SA Orchestrator (draw.io)](../diagrams/sa-orchestrator.drawio)

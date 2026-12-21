@@ -1,10 +1,19 @@
 # Engineering Portfolio
 
-**Software Engineer | Full-stack · Backend · Solution Architecture**
+**Software Engineer | Enterprise AI · Solution Architecture · Customer-Facing Engineering**
 
-Software Engineer로 서비스의 설계·개발·운영 전 주기를 경험했습니다. 화면·API·데이터·시스템 연계를 하나의 흐름으로 보고, 실제 사용 환경과 업무 규칙을 기준으로 기술 대안을 검토해 설계와 구현에 반영해 왔습니다.
+Software Engineer로 서비스의 설계·개발·운영 전 주기를 경험했습니다. 화면·API·데이터·시스템 연계를 하나의 흐름으로 보고, 고객의 실제 사용 환경과 업무 규칙을 기준으로 기술 대안을 검토해 설계와 구현에 반영해 왔습니다.
 
-GenAI Platform 프로젝트부터는 Solution Architecture 역할을 병행하며 **기술 검토, 요구사항 조율, Application 구조와 시스템 연동 방식의 설계·검토**까지 역할을 확장했습니다.
+### Professional Experience · Functional Roles
+
+**BizTech i | Software Engineer** (Mar 2022 – Present · South Korea)
+
+- **Full-Stack Engineering & Enterprise Integration** (Mar 2022 – Present)
+- **Solution Architecture & Technical Design Reviews** (Jul 2025 – Present)
+
+Continued hands-on development while expanding responsibilities to customer requirements clarification, solution design, architectural trade-off evaluation, technical design reviews, and cross-team implementation coordination.
+
+공식 직책은 Software Engineer이며, **2025년 7월부터 직접 개발을 지속하면서 Solution Architecture와 Technical Design Reviews 역할을 병행**했습니다. 고객 요구사항 구체화, 기술적 해결책 및 시스템 연계 구조 설계, 기술 대안의 Trade-off 평가, 기술 설계 검토, Native·Backend·Frontend·연계 담당자 간 구현 조율을 수행했습니다. 기술적 검토·제안과 프로젝트 전체의 최종 승인 권한은 구분합니다.
 
 ## Impact at a Glance
 - **8,000명+**: 항공 객실 업무 시스템 서비스 오픈·운영 대상 규모
@@ -24,10 +33,14 @@ GenAI Platform 프로젝트부터는 Solution Architecture 역할을 병행하�
 | [Evidence-Based AI Decision Agent](projects/hackerrank-orchestrate-december-2026.md) | 근거 기반 예산 의사결정 및 AI 신뢰성 (해커톤) | 결정론적 Planner와 LLM 서술 분리, 독립 Evaluator, 멀티모달 분석, 비용 최적화 |
 
 ## Engineering Decision Principles
-1. 사용 환경과 업무 규칙을 먼저 확인합니다.
-2. 대안을 비교하고 장애 범위·정합성·성능·운영 복잡도를 기준으로 선택합니다.
-3. 측정 가능한 결과는 수치로 확인하고, 측정하지 않은 효과는 과장하지 않습니다.
-4. 설계의 장점뿐 아니라 Trade-off와 한계도 함께 설명합니다.
+1. **Problem First:** 고객의 실제 문제, 사용 환경, 업무 규칙을 확인한 뒤 기술을 선택합니다.
+2. **Trade-offs Over Assumptions:** 장애 범위·정합성·성능·유지보수성과 운영 복잡도를 기준으로 대안을 비교합니다.
+3. **Selective AI Adoption:** AI는 설계 대안 탐색, 기술 자료 검토, 구현 보조와 교차 검증에 활용하되, 핵심 비즈니스 규칙·권한 검증·정합성 보장처럼 정확성이 중요한 경로는 검증 가능한 결정론적 로직으로 처리합니다.
+4. **Human Accountability:** AI가 생성한 검토 의견이나 코드의 채택 여부는 사람이 요구사항·기존 구조·테스트 결과에 근거해 판단합니다.
+5. **Evidence-Based Validation:** 측정 가능한 결과는 실측·테스트로 확인하고, 자체 검증 결과와 실제 운영 성과, 공식 평가 결과를 구분합니다.
+6. **Continuous Improvement:** 설계의 Trade-off와 한계를 기록하고, 발견한 오류나 위험을 검증·수정합니다.
+
+**Practical examples:** [Korean Air — Kiro SA Orchestrator and human review](projects/offline-operations-system.md) · [LG Chem — Cursor/Claude cross-validation](projects/enterprise-genai-platform.md) · [Hackathon — deterministic planner and independent evaluator](projects/hackerrank-orchestrate-december-2026.md).
 
 ## Technical Skills
 - **Backend:** Java, Spring Boot, Spring Batch, MyBatis, Redis, MySQL, PostgreSQL, REST API
